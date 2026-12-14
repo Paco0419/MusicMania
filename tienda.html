@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora una tienda de discos en vinilo y CD de MusicMania. Agrega productos al carrito y calcula tu total en una demostración interactiva.">
+  <title>Tienda de discos | MusicMania</title>
+  <!-- Si ya tienes el CSS principal de MusicMania, conserva esta línea. -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Estilos exclusivos de esta nueva página. -->
+  <link rel="stylesheet" href="../css/tienda.css">
+</head>
+<body class="shop-page">
+  <a class="shop-skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="MusicMania: volver al inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="../img/logo.png" alt="" onerror="this.remove()">
+          <span>♫</span>
+        </span>
+        <span class="brand-text">Music<span>Mania</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Menú principal">
+        <ul>
+              <li><a href="../index.html">Inicio</a></li>
+              <li><a href="generos.html">Géneros</a></li>
+              <li><a href="descubre.html">Descubre</a></li>
+              <li><a href="artistas.html">Artistas</a></li>
+              <li><a href="tienda.html" aria-current="page">Tienda</a></li>
+              <li><a href="nosotros.html">Nosotros</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="shop-header-actions">
+        <button class="shop-cart-trigger" type="button" data-open-cart aria-controls="carrito" aria-expanded="false">
+          <span aria-hidden="true">🛒</span> Carrito <span class="shop-cart-count" data-cart-count>0</span>
+        </button>
+        <details class="mobile-menu shop-mobile-menu">
+          <summary aria-label="Abrir o cerrar menú">☰ <span>Menú</span></summary>
+          <nav aria-label="Menú para celular"><ul>
+              <li><a href="../index.html">Inicio</a></li>
+              <li><a href="generos.html">Géneros</a></li>
+              <li><a href="descubre.html">Descubre</a></li>
+              <li><a href="artistas.html">Artistas</a></li>
+              <li><a href="tienda.html" aria-current="page">Tienda</a></li>
+              <li><a href="nosotros.html">Nosotros</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+          </ul></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="shop-hero" aria-labelledby="titulo-tienda">
+      <div class="shop-hero-copy">
+        <span class="shop-eyebrow">MUSICMANIA · TIENDA DE DISCOS</span>
+        <h1 id="titulo-tienda">Tu música favorita, <em>en tus manos.</em></h1>
+        <p>Descubre álbumes en vinilo y CD para tu colección. Elige tus favoritos y agrégalos a tu carrito.</p>
+        <a class="shop-hero-link" href="#catalogo">Explorar discos <span aria-hidden="true">↓</span></a>
+        <p class="shop-demo-note">Proyecto académico: precios de ejemplo. No se realizan pagos reales.</p>
+      </div>
+      <div class="shop-hero-art" aria-hidden="true">
+        <div class="shop-record"><div class="shop-record-label">M<span>M</span></div></div>
+        <span class="shop-hero-spark shop-spark-one">✦</span><span class="shop-hero-spark shop-spark-two">✳</span>
+        <span class="shop-hero-sticker">PONLE PLAY<br>A TU COLECCIÓN</span>
+      </div>
+    </section>
+
+    <section class="shop-benefits" aria-label="Ventajas de la tienda">
+      <div><span aria-hidden="true">◉</span><p><strong>Vinilos y CD</strong><small>Explora ambos formatos</small></p></div>
+      <div><span aria-hidden="true">✦</span><p><strong>Sonidos para todos</strong><small>Pop, indie, rock y más</small></p></div>
+      <div><span aria-hidden="true">▣</span><p><strong>Carrito interactivo</strong><small>Suma, ajusta y elimina</small></p></div>
+    </section>
+
+    <section class="shop-catalog" id="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="shop-section-head">
+        <div>
+          <span class="shop-eyebrow">DESCUBRE Y COLECCIONA</span>
+          <h2 id="catalogo-titulo">Discos destacados</h2>
+          <p>Encuentra ese álbum que merece un lugar especial en tu colección.</p>
+        </div>
+        <div class="shop-search-wrap">
+          <label for="buscar-discos">Buscar álbum o artista</label>
+          <input type="search" id="buscar-discos" placeholder="Ej. Mac Miller, rock..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="shop-filters" role="group" aria-label="Filtrar por formato">
+        <button type="button" class="is-active" data-filter="Todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="Vinilo" aria-pressed="false">Vinilos</button>
+        <button type="button" data-filter="CD" aria-pressed="false">CDs</button>
+      </div>
+      <p class="shop-results" data-results aria-live="polite">Mostrando 8 discos</p>
+      <div class="shop-grid" id="productos">
+          <article class="shop-card" data-kind="Vinilo" data-search="swimming mac miller vinilo hip-hop">
+            <figure class="shop-cover shop-cover--violet">
+              <!-- IMAGEN: guarda swimming.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>swimming.jpg</small></span>
+              <img src="../img/tienda/swimming.jpg" alt="Portada del álbum Swimming de Mac Miller" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">Vinilo</span><span>Hip-hop</span></div>
+              <h3>Swimming</h3>
+              <p class="shop-artist">Mac Miller</p>
+              <p class="shop-description">Un sonido íntimo entre hip-hop, soul y jazz.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$899 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="swimming" aria-label="Agregar Swimming al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="shop-card" data-kind="CD" data-search="circles mac miller cd alternativo">
+            <figure class="shop-cover shop-cover--lime">
+              <!-- IMAGEN: guarda circles.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>circles.jpg</small></span>
+              <img src="../img/tienda/circles.jpg" alt="Portada del álbum Circles de Mac Miller" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">CD</span><span>Alternativo</span></div>
+              <h3>Circles</h3>
+              <p class="shop-artist">Mac Miller</p>
+              <p class="shop-description">Melodías cálidas para escuchar con calma.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$449 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="circles" aria-label="Agregar Circles al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="shop-card" data-kind="Vinilo" data-search="random access memories daft punk vinilo electrónica">
+            <figure class="shop-cover shop-cover--purple">
+              <!-- IMAGEN: guarda random-access-memories.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>random-access-memories.jpg</small></span>
+              <img src="../img/tienda/random-access-memories.jpg" alt="Portada del álbum Random Access Memories de Daft Punk" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">Vinilo</span><span>Electrónica</span></div>
+              <h3>Random Access Memories</h3>
+              <p class="shop-artist">Daft Punk</p>
+              <p class="shop-description">Un viaje entre funk, disco y electrónica.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$1,099 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="random-access" aria-label="Agregar Random Access Memories al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="shop-card" data-kind="Vinilo" data-search="am arctic monkeys vinilo rock">
+            <figure class="shop-cover shop-cover--dark">
+              <!-- IMAGEN: guarda am.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>am.jpg</small></span>
+              <img src="../img/tienda/am.jpg" alt="Portada del álbum AM de Arctic Monkeys" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">Vinilo</span><span>Rock</span></div>
+              <h3>AM</h3>
+              <p class="shop-artist">Arctic Monkeys</p>
+              <p class="shop-description">Guitarras y ritmos que se quedan contigo.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$799 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="am" aria-label="Agregar AM al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="shop-card" data-kind="CD" data-search="hit me hard and soft billie eilish cd pop">
+            <figure class="shop-cover shop-cover--lime">
+              <!-- IMAGEN: guarda hit-me-hard-and-soft.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>hit-me-hard-and-soft.jpg</small></span>
+              <img src="../img/tienda/hit-me-hard-and-soft.jpg" alt="Portada del álbum HIT ME HARD AND SOFT de Billie Eilish" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">CD</span><span>Pop</span></div>
+              <h3>HIT ME HARD AND SOFT</h3>
+              <p class="shop-artist">Billie Eilish</p>
+              <p class="shop-description">Pop alternativo lleno de matices y contrastes.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$499 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="hit-me" aria-label="Agregar HIT ME HARD AND SOFT al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="shop-card" data-kind="Vinilo" data-search="currents tame impala vinilo indie">
+            <figure class="shop-cover shop-cover--purple">
+              <!-- IMAGEN: guarda currents.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>currents.jpg</small></span>
+              <img src="../img/tienda/currents.jpg" alt="Portada del álbum Currents de Tame Impala" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">Vinilo</span><span>Indie</span></div>
+              <h3>Currents</h3>
+              <p class="shop-artist">Tame Impala</p>
+              <p class="shop-description">Psicodelia moderna y sintetizadores.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$949 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="currents" aria-label="Agregar Currents al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="shop-card" data-kind="CD" data-search="igor tyler, the creator cd hip-hop">
+            <figure class="shop-cover shop-cover--violet">
+              <!-- IMAGEN: guarda igor.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>igor.jpg</small></span>
+              <img src="../img/tienda/igor.jpg" alt="Portada del álbum IGOR de Tyler, The Creator" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">CD</span><span>Hip-hop</span></div>
+              <h3>IGOR</h3>
+              <p class="shop-artist">Tyler, The Creator</p>
+              <p class="shop-description">Ritmos experimentales y una identidad única.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$489 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="igor" aria-label="Agregar IGOR al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="shop-card" data-kind="Vinilo" data-search="after hours the weeknd vinilo pop">
+            <figure class="shop-cover shop-cover--dark">
+              <!-- IMAGEN: guarda after-hours.jpg en img/tienda/ -->
+              <span class="shop-cover-placeholder" aria-hidden="true"><span>♫</span><small>after-hours.jpg</small></span>
+              <img src="../img/tienda/after-hours.jpg" alt="Portada del álbum After Hours de The Weeknd" loading="lazy" onerror="this.remove()">
+            </figure>
+            <div class="shop-card-body">
+              <div class="shop-card-meta"><span class="shop-tag">Vinilo</span><span>Pop</span></div>
+              <h3>After Hours</h3>
+              <p class="shop-artist">The Weeknd</p>
+              <p class="shop-description">Synth-pop nocturno con aire cinematográfico.</p>
+              <div class="shop-card-bottom">
+                <strong class="shop-price">$989 <small>MXN</small></strong>
+                <button class="shop-add" type="button" data-add="after-hours" aria-label="Agregar After Hours al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+      </div>
+      <p class="shop-no-results" id="sin-resultados" hidden>No encontramos discos con esa búsqueda. Prueba con otro artista o género.</p>
+    </section>
+
+    <aside class="shop-info" aria-labelledby="nota-compra">
+      <div>
+        <span class="shop-eyebrow">PARA TU PROYECTO</span>
+        <h2 id="nota-compra">Una tienda que también recomienda música.</h2>
+        <p>Esta sección de MusicMania permite probar un carrito de compras: agregar discos, modificar unidades y calcular el total. Las imágenes las pueden sustituir por las portadas que elijan.</p>
+      </div>
+      <a href="descubre.html">Descubre más música <span aria-hidden="true">↗</span></a>
+    </aside>
+  </main>
+
+  <footer class="shop-footer">
+    <div class="shop-footer-inner">
+      <div><strong>Music<span>Mania</span></strong><p>Tu próxima canción favorita comienza aquí.</p></div>
+      <p>Proyecto de Julio Gutiérrez Calixto y Francisco Rivera Santacruz.</p>
+      <p>Catálogo y precios simulados · 2026</p>
+    </div>
+  </footer>
+
+  <!-- CARRITO: se abre desde cualquier punto de esta página -->
+  <div class="shop-overlay" id="fondo-carrito" hidden></div>
+  <aside class="shop-cart" id="carrito" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo" hidden>
+    <div class="shop-cart-head">
+      <div><span class="shop-eyebrow">TU SELECCIÓN</span><h2 id="carrito-titulo">Mi carrito <span data-cart-count>0</span></h2></div>
+      <button type="button" class="shop-icon-button" data-close-cart aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="shop-cart-items" id="carrito-productos"></div>
+    <p class="shop-cart-empty" id="carrito-vacio">Tu carrito está vacío. ¡Agrega tu primer disco!</p>
+    <div class="shop-cart-bottom">
+      <div class="shop-cart-amount"><span>Subtotal</span><strong id="subtotal">$0 MXN</strong></div>
+      <p class="shop-cart-disclaimer">Precios ilustrativos. La compra es una demostración, sin cobros ni envíos reales.</p>
+      <button class="shop-checkout" type="button" id="finalizar-compra" disabled>Simular compra</button>
+      <button class="shop-clear" type="button" id="vaciar-carrito" disabled>Vaciar carrito</button>
+    </div>
+  </aside>
+  <div class="shop-toast" role="status" aria-live="polite" id="mensaje-carrito"></div>
+
+  <!-- MODAL DE COMPRA SIMULADA: no recopila datos personales ni cobra -->
+  <div class="shop-checkout-modal" id="modal-compra" role="dialog" aria-modal="true" aria-labelledby="compra-titulo" hidden>
+    <div class="shop-checkout-card">
+      <div class="shop-checkout-icon" aria-hidden="true">✓</div>
+      <h2 id="compra-titulo">¡Tu selección está lista!</h2>
+      <p id="compra-resumen"></p>
+      <p class="shop-checkout-notice">Esta es una simulación académica. No se realizó ningún pago ni se creó un pedido real.</p>
+      <button class="shop-checkout" id="cerrar-compra" type="button">Entendido</button>
+    </div>
+  </div>
+
+  <noscript><p class="shop-noscript">Para usar el carrito, activa JavaScript en tu navegador.</p></noscript>
+
+  <script>
+  /* =======================================================
+     CARRITO DE MUSICMANIA - JS DENTRO DEL HTML
+     No necesitas crear un tercer archivo .js
+     ======================================================= */
+  (() => {
+    'use strict';
+    const productos = [
+  {
+    "id": "swimming",
+    "album": "Swimming",
+    "artist": "Mac Miller",
+    "kind": "Vinilo",
+    "price": 899
+  },
+  {
+    "id": "circles",
+    "album": "Circles",
+    "artist": "Mac Miller",
+    "kind": "CD",
+    "price": 449
+  },
+  {
+    "id": "random-access",
+    "album": "Random Access Memories",
+    "artist": "Daft Punk",
+    "kind": "Vinilo",
+    "price": 1099
+  },
+  {
+    "id": "am",
+    "album": "AM",
+    "artist": "Arctic Monkeys",
+    "kind": "Vinilo",
+    "price": 799
+  },
+  {
+    "id": "hit-me",
+    "album": "HIT ME HARD AND SOFT",
+    "artist": "Billie Eilish",
+    "kind": "CD",
+    "price": 499
+  },
+  {
+    "id": "currents",
+    "album": "Currents",
+    "artist": "Tame Impala",
+    "kind": "Vinilo",
+    "price": 949
+  },
+  {
+    "id": "igor",
+    "album": "IGOR",
+    "artist": "Tyler, The Creator",
+    "kind": "CD",
+    "price": 489
+  },
+  {
+    "id": "after-hours",
+    "album": "After Hours",
+    "artist": "The Weeknd",
+    "kind": "Vinilo",
+    "price": 989
+  }
+];
+    const inventario = Object.fromEntries(productos.map(p => [p.id, p]));
+    const STORAGE_KEY = 'musicmania_carrito_v1';
+    const formatoPrecio = valor => new Intl.NumberFormat('es-MX', {
+      style: 'currency', currency: 'MXN', maximumFractionDigits: 0
+    }).format(valor);
+    const get = selector => document.querySelector(selector);
+    const getAll = selector => Array.from(document.querySelectorAll(selector));
+    const overlay = get('#fondo-carrito');
+    const panel = get('#carrito');
+    const items = get('#carrito-productos');
+    const checkout = get('#finalizar-compra');
+    const modal = get('#modal-compra');
+    const toast = get('#mensaje-carrito');
+    let filtro = 'Todos';
+    let ultimoFoco = null;
+    let temporizadorToast;
+
+    function recuperarCarrito() {
+      try {
+        const guardado = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const limpio = {};
+        for (const [id, cantidad] of Object.entries(guardado || {})) {
+          if (inventario[id] && Number.isInteger(cantidad) && cantidad > 0) {
+            limpio[id] = Math.min(99, cantidad);
+          }
+        }
+        return limpio;
+      } catch (_) {
+        return {};
+      }
+    }
+    let carrito = recuperarCarrito();
+    function guardar() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito)); }
+      catch (_) { /* El carrito funciona incluso sin almacenamiento local */ }
+    }
+    function notificar(mensaje) {
+      toast.textContent = mensaje;
+      toast.classList.add('is-visible');
+      clearTimeout(temporizadorToast);
+      temporizadorToast = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    }
+    function actualizarCarrito() {
+      const cantidadTotal = Object.values(carrito).reduce((a, b) => a + b, 0);
+      const subtotal = Object.entries(carrito).reduce((total, [id, cantidad]) => {
+        return total + inventario[id].price * cantidad;
+      }, 0);
+      getAll('[data-cart-count]').forEach(nodo => { nodo.textContent = cantidadTotal; });
+      get('#subtotal').textContent = formatoPrecio(subtotal);
+      get('#carrito-vacio').hidden = cantidadTotal !== 0;
+      checkout.disabled = cantidadTotal === 0;
+      get('#vaciar-carrito').disabled = cantidadTotal === 0;
+      items.replaceChildren();
+
+      for (const [id, cantidad] of Object.entries(carrito)) {
+        const producto = inventario[id];
+        const fila = document.createElement('article');
+        fila.className = 'shop-cart-row';
+        // Los datos del producto provienen únicamente del catálogo fijo en este archivo.
+        fila.innerHTML = `
+          <span class="shop-cart-thumbnail" aria-hidden="true">♫</span>
+          <div class="shop-cart-row-info">
+            <h3>${producto.album}</h3><p>${producto.artist} · ${producto.kind}</p>
+            <strong>${formatoPrecio(producto.price * cantidad)}</strong>
+            <div class="shop-quantity">
+              <button type="button" data-minus="${id}" aria-label="Quitar una unidad de ${producto.album}">−</button>
+              <span aria-label="${cantidad} unidades">${cantidad}</span>
+              <button type="button" data-plus="${id}" aria-label="Agregar una unidad de ${producto.album}" ${cantidad >= 99 ? 'disabled' : ''}>+</button>
+              <button type="button" class="shop-remove" data-remove="${id}" aria-label="Eliminar ${producto.album} del carrito">Eliminar</button>
+            </div>
+          </div>`;
+        items.appendChild(fila);
+      }
+    }
+    function cambiarCantidad(id, diferencia) {
+      if (!inventario[id]) return;
+      const actual = carrito[id] || 0;
+      const siguiente = Math.max(0, Math.min(99, actual + diferencia));
+      if (siguiente === 0) delete carrito[id];
+      else carrito[id] = siguiente;
+      guardar();
+      actualizarCarrito();
+    }
+    function abrirCarrito() {
+      ultimoFoco = document.activeElement;
+      overlay.hidden = false;
+      panel.hidden = false;
+      document.body.classList.add('shop-cart-open');
+      getAll('[data-open-cart]').forEach(b => b.setAttribute('aria-expanded', 'true'));
+      get('[data-close-cart]').focus();
+    }
+    function cerrarCarrito() {
+      panel.hidden = true;
+      overlay.hidden = true;
+      document.body.classList.remove('shop-cart-open');
+      getAll('[data-open-cart]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (ultimoFoco && ultimoFoco.isConnected) ultimoFoco.focus();
+    }
+    function filtrarProductos() {
+      const busqueda = get('#buscar-discos').value.trim().toLocaleLowerCase('es');
+      let visibles = 0;
+      getAll('.shop-card').forEach(tarjeta => {
+        const coincideFormato = filtro === 'Todos' || tarjeta.dataset.kind === filtro;
+        const coincideTexto = tarjeta.dataset.search.includes(busqueda);
+        tarjeta.hidden = !(coincideFormato && coincideTexto);
+        if (!tarjeta.hidden) visibles++;
+      });
+      get('[data-results]').textContent = `Mostrando ${visibles} ${visibles === 1 ? 'disco' : 'discos'}`;
+      get('#sin-resultados').hidden = visibles !== 0;
+    }
+
+    document.addEventListener('click', evento => {
+      const agregar = evento.target.closest('[data-add]');
+      const mas = evento.target.closest('[data-plus]');
+      const menos = evento.target.closest('[data-minus]');
+      const eliminar = evento.target.closest('[data-remove]');
+      const filtrar = evento.target.closest('[data-filter]');
+      if (agregar) {
+        cambiarCantidad(agregar.dataset.add, 1);
+        notificar('¡Disco agregado a tu carrito!');
+      } else if (mas) {
+        cambiarCantidad(mas.dataset.plus, 1);
+      } else if (menos) {
+        cambiarCantidad(menos.dataset.minus, -1);
+      } else if (eliminar) {
+        delete carrito[eliminar.dataset.remove];
+        guardar(); actualizarCarrito();
+        notificar('Disco eliminado del carrito');
+      } else if (filtrar) {
+        filtro = filtrar.dataset.filter;
+        getAll('[data-filter]').forEach(b => {
+          const activo = b === filtrar;
+          b.classList.toggle('is-active', activo);
+          b.setAttribute('aria-pressed', String(activo));
+        });
+        filtrarProductos();
+      } else if (evento.target.closest('[data-open-cart]')) {
+        abrirCarrito();
+      } else if (evento.target.closest('[data-close-cart]')) {
+        cerrarCarrito();
+      }
+    });
+    get('#buscar-discos').addEventListener('input', filtrarProductos);
+    overlay.addEventListener('click', () => {
+      if (!modal.hidden) return;
+      cerrarCarrito();
+    });
+    get('#vaciar-carrito').addEventListener('click', () => {
+      carrito = {};
+      guardar(); actualizarCarrito();
+      notificar('Carrito vacío');
+    });
+    checkout.addEventListener('click', () => {
+      const cantidad = Object.values(carrito).reduce((a, b) => a + b, 0);
+      if (!cantidad) return;
+      const total = Object.entries(carrito).reduce((s, [id, qty]) => s + inventario[id].price * qty, 0);
+      cerrarCarrito();
+      get('#compra-resumen').textContent = `Seleccionaste ${cantidad} ${cantidad === 1 ? 'disco' : 'discos'} por ${formatoPrecio(total)}.`;
+      modal.hidden = false;
+      get('#cerrar-compra').focus();
+    });
+    get('#cerrar-compra').addEventListener('click', () => {
+      modal.hidden = true;
+      get('[data-open-cart]').focus();
+    });
+    document.addEventListener('keydown', evento => {
+      if (evento.key === 'Escape') {
+        if (!modal.hidden) { modal.hidden = true; get('[data-open-cart]').focus(); }
+        else if (!panel.hidden) cerrarCarrito();
+      }
+      // Mantener el foco dentro del diálogo visible para teclado.
+      if (evento.key === 'Tab') {
+        const dialogo = !modal.hidden ? modal : !panel.hidden ? panel : null;
+        if (!dialogo) return;
+        const controles = Array.from(dialogo.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled)'));
+        if (!controles.length) return;
+        const primero = controles[0], ultimo = controles[controles.length - 1];
+        if (evento.shiftKey && document.activeElement === primero) { evento.preventDefault(); ultimo.focus(); }
+        else if (!evento.shiftKey && document.activeElement === ultimo) { evento.preventDefault(); primero.focus(); }
+      }
+    });
+    actualizarCarrito();
+    filtrarProductos();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comparte sugerencias musicales con el equipo MusicMania.">
+  <title>Contacto | MusicMania</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="MusicMania, ir al inicio">
+      <span class="brand-icon"><img src="../img/logo.png" alt="" onerror="this.remove()"><span aria-hidden="true">♫</span></span>
+      <span class="brand-text">Music<span>Mania</span></span>
+    </a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><ul><li><a href="../index.html">Inicio</a></li>
+            <li><a href="generos.html">Géneros</a></li>
+            <li><a href="descubre.html">Descubre</a></li>
+            <li><a href="artistas.html">Artistas</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
+      <details class="mobile-menu">
+        <summary aria-label="Abrir o cerrar menú">☰ <span>Menú</span></summary>
+        <nav aria-label="Navegación móvil"><ul><li><a href="../index.html">Inicio</a></li>
+            <li><a href="generos.html">Géneros</a></li>
+            <li><a href="descubre.html">Descubre</a></li>
+            <li><a href="artistas.html">Artistas</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
+      </details>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="page-hero"><div><span class="eyebrow">HABLEMOS DE MÚSICA</span><h1>Queremos conocer tus recomendaciones</h1><p>Cuéntanos qué artista o canción te gustaría ver en MusicMania. Por ahora puedes preparar tu mensaje para compartirlo con el equipo.</p></div>
+    <figure class="image-slot image-slot--pagehero">
+      <!-- REEMPLAZAR: coloca el archivo banner-contacto.jpg dentro de la carpeta img -->
+      <img src="../img/banner-contacto.jpg" alt="Audífonos y elementos de comunicación musical" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">✉</span><small>Coloca aquí: <strong>banner-contacto.jpg</strong></small></span>
+    </figure></section>
+    <section class="section-block"><div class="contact-layout"><div><span class="eyebrow">TU OPINIÓN CUENTA</span><h2>Comparte una sugerencia</h2><p>Completa los campos y presiona <strong>Preparar sugerencia</strong>. Se generará un texto que podrás copiar; este prototipo aún no envía mensajes automáticamente.</p><div class="notice"><strong>¿Qué puedes recomendar?</strong><p>Artistas, géneros musicales, canciones, playlists o mejoras para el sitio.</p></div></div>
+      <form id="formulario" class="contact-form"><label for="nombre">Tu nombre *</label><input id="nombre" name="nombre" type="text" placeholder="¿Cómo te llamas?" required maxlength="70">
+      <label for="correo">Correo electrónico *</label><input id="correo" name="correo" type="email" placeholder="tucorreo@ejemplo.com" required>
+      <label for="tipo">Tipo de sugerencia</label><select id="tipo" name="tipo"><option value="Canción">Una canción</option><option value="Artista">Un artista</option><option value="Género musical">Un género musical</option><option value="Mejora del sitio">Una mejora del sitio</option></select>
+      <label for="mensaje">Tu mensaje *</label><textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos tu recomendación..." required minlength="10"></textarea>
+      <button class="btn btn-primary" type="submit">Preparar sugerencia →</button>
+      <p class="form-hint">* Campos obligatorios. Este formulario no almacena ni envía datos.</p>
+      <div id="resultado" class="form-result" hidden><label for="texto-listo">Tu sugerencia está lista para copiar:</label><textarea id="texto-listo" rows="7" readonly></textarea><p>Selecciona el texto y cópialo para compartirlo con el equipo.</p></div>
+      </form></div></section>
+    <section class="section-block"><div class="section-head"><div><span class="eyebrow">RESOLVEMOS TUS DUDAS</span><h2>Preguntas frecuentes</h2></div></div>
+      <div class="faq-list"><details><summary>¿MusicMania es una plataforma gratuita?</summary><p>Sí. Es un proyecto académico para consultar recomendaciones musicales sin costo.</p></details>
+      <details><summary>¿Se puede escuchar música desde MusicMania?</summary><p>Actualmente compartimos información y recomendaciones; en una etapa posterior podremos agregar enlaces de escucha a plataformas musicales.</p></details>
+      <details><summary>¿Puedo proponer canciones o artistas?</summary><p>Sí. Puedes preparar tu propuesta con el formulario de esta página. El envío directo aún no está habilitado.</p></details>
+      <details><summary>¿Quién creó MusicMania?</summary><p>El proyecto fue creado por Julio Gutiérrez Calixto y Francisco Rivera Santacruz.</p></details></div>
+    </section>
+  </main>
+  <script>
+    // Este formulario NO envía información: solo prepara un texto local.
+    document.getElementById('formulario').addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      if (!this.reportValidity()) return;
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+      document.getElementById('texto-listo').value =
+        'Sugerencia para MusicMania\nNombre: ' + nombre +
+        '\nCorreo: ' + correo + '\nTipo: ' + tipo +
+        '\nMensaje: ' + mensaje;
+      document.getElementById('resultado').hidden = false;
+      document.getElementById('resultado').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    });
+  </script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-logo" href="../index.html">♫ MusicMania</a>
+        <p>Tu próxima canción favorita comienza aquí.</p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <a href="../pages/generos.html">Géneros</a>
+        <a href="../pages/descubre.html">Descubre</a>
+        <a href="../pages/artistas.html">Artistas</a>
+        <a href="../pages/tienda.html">Tienda</a>
+        <a href="../pages/contacto.html">Contacto</a>
+      </nav>
+      <p class="footer-note">Proyecto académico · Julio Gutiérrez Calixto y Francisco Rivera Santacruz</p>
+    </div>
+  </footer>
+</body>
+</html>

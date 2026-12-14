@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre música, artistas y géneros en MusicMania.">
+  <title>Inicio | MusicMania</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="MusicMania, ir al inicio">
+      <span class="brand-icon"><img src="img/logo.png" alt="" onerror="this.remove()"><span aria-hidden="true">♫</span></span>
+      <span class="brand-text">Music<span>Mania</span></span>
+    </a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><ul><li><a href="index.html" aria-current="page">Inicio</a></li>
+            <li><a href="pages/generos.html">Géneros</a></li>
+            <li><a href="pages/descubre.html">Descubre</a></li>
+            <li><a href="pages/artistas.html">Artistas</a></li>
+            <li><a href="pages/tienda.html">Tienda</a></li>
+            <li><a href="pages/nosotros.html">Nosotros</a></li>
+            <li><a href="pages/contacto.html">Contacto</a></li></ul></nav>
+      <details class="mobile-menu">
+        <summary aria-label="Abrir o cerrar menú">☰ <span>Menú</span></summary>
+        <nav aria-label="Navegación móvil"><ul><li><a href="index.html" aria-current="page">Inicio</a></li>
+            <li><a href="pages/generos.html">Géneros</a></li>
+            <li><a href="pages/descubre.html">Descubre</a></li>
+            <li><a href="pages/artistas.html">Artistas</a></li>
+            <li><a href="pages/tienda.html">Tienda</a></li>
+            <li><a href="pages/nosotros.html">Nosotros</a></li>
+            <li><a href="pages/contacto.html">Contacto</a></li></ul></nav>
+      </details>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero hero--home">
+      <div class="hero-copy">
+        <span class="pill">✦ TU ESPACIO PARA DESCUBRIR MÚSICA</span>
+        <h1>La música que no sabías que <em>necesitabas.</em></h1>
+        <p>Explora géneros, conoce artistas y descubre canciones para cada momento. En MusicMania siempre hay algo nuevo por escuchar.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="pages/descubre.html">Descubrir música <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="pages/generos.html">Explorar géneros</a>
+        </div>
+        <p class="hero-small">Pop · Rock · Hip-hop · Electrónica · Indie · y más</p>
+      </div>
+      <figure class="image-slot image-slot--hero">
+      <!-- REEMPLAZAR: coloca el archivo banner-inicio.jpg dentro de la carpeta img -->
+      <img src="img/banner-inicio.jpg" alt="Imagen principal de personas disfrutando la música" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♫</span><small>Coloca aquí: <strong>banner-inicio.jpg</strong></small></span>
+    </figure>
+    </section>
+
+    <section class="section-block" aria-labelledby="explora-titulo">
+      <div class="section-head"><div><span class="eyebrow">ELIGE TU SONIDO</span><h2 id="explora-titulo">Explora por género</h2><p>De los clásicos a las nuevas tendencias.</p></div><a class="text-link" href="pages/generos.html">Todos los géneros →</a></div>
+      <div class="card-grid card-grid--three">
+        <article class="music-card"><figure class="image-slot image-slot--card">
+      <!-- REEMPLAZAR: coloca el archivo pop.jpg dentro de la carpeta img -->
+      <img src="img/pop.jpg" alt="Imagen de música pop" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">✦</span><small>Coloca aquí: <strong>pop.jpg</strong></small></span>
+    </figure><div class="card-content"><h3>Pop</h3><p>Melodías inolvidables y artistas que marcan tendencia.</p><a class="text-link" href="pages/generos.html#pop">Explorar pop →</a></div></article>
+        <article class="music-card"><figure class="image-slot image-slot--card">
+      <!-- REEMPLAZAR: coloca el archivo rock.jpg dentro de la carpeta img -->
+      <img src="img/rock.jpg" alt="Imagen de música rock" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">⚡</span><small>Coloca aquí: <strong>rock.jpg</strong></small></span>
+    </figure><div class="card-content"><h3>Rock</h3><p>Guitarras, actitud y sonidos que nunca pasan de moda.</p><a class="text-link" href="pages/generos.html#rock">Explorar rock →</a></div></article>
+        <article class="music-card"><figure class="image-slot image-slot--card">
+      <!-- REEMPLAZAR: coloca el archivo hiphop.jpg dentro de la carpeta img -->
+      <img src="img/hiphop.jpg" alt="Imagen de música hip-hop" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♫</span><small>Coloca aquí: <strong>hiphop.jpg</strong></small></span>
+    </figure><div class="card-content"><h3>Hip-hop</h3><p>Ritmos, historias y nuevas voces por descubrir.</p><a class="text-link" href="pages/generos.html#hiphop">Explorar hip-hop →</a></div></article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="momentos-titulo">
+      <div class="section-head"><div><span class="eyebrow">TU DÍA, TU PLAYLIST</span><h2 id="momentos-titulo">Una canción para cada momento</h2><p>Encuentra un sonido que conecte con tu estado de ánimo.</p></div></div>
+      <div class="mood-grid">
+        <a class="mood-card" href="pages/descubre.html#estudiar"><span class="mood-icon" aria-hidden="true">☕</span><strong>Para estudiar</strong><small>Lo-fi, jazz y ambient</small><span class="mood-arrow" aria-hidden="true">↗</span></a>
+        <a class="mood-card" href="pages/descubre.html#entrenar"><span class="mood-icon" aria-hidden="true">⚡</span><strong>Para entrenar</strong><small>Hip-hop, rock y electrónica</small><span class="mood-arrow" aria-hidden="true">↗</span></a>
+        <a class="mood-card" href="pages/descubre.html#relajarse"><span class="mood-icon" aria-hidden="true">☾</span><strong>Para relajarte</strong><small>R&B, indie y soul</small><span class="mood-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="artistas-titulo">
+      <div class="section-head"><div><span class="eyebrow">EN NUESTRO RADAR</span><h2 id="artistas-titulo">Artistas destacados</h2><p>Empieza por estas recomendaciones del equipo.</p></div><a class="text-link" href="pages/artistas.html">Ver artistas →</a></div>
+      <div class="card-grid card-grid--three">
+        <article class="music-card"><figure class="image-slot image-slot--card">
+      <!-- REEMPLAZAR: coloca el archivo mac-miller.jpg dentro de la carpeta img -->
+      <img src="img/mac-miller.jpg" alt="Fotografía de Mac Miller" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♪</span><small>Coloca aquí: <strong>mac-miller.jpg</strong></small></span>
+    </figure><div class="card-content"><h3>Mac Miller</h3><p>Hip-hop introspectivo, jazz y soul.</p><a class="text-link" href="pages/artistas.html#mac-miller">Conocer artista →</a></div></article>
+        <article class="music-card"><figure class="image-slot image-slot--card">
+      <!-- REEMPLAZAR: coloca el archivo billie-eilish.jpg dentro de la carpeta img -->
+      <img src="img/billie-eilish.jpg" alt="Fotografía de Billie Eilish" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♪</span><small>Coloca aquí: <strong>billie-eilish.jpg</strong></small></span>
+    </figure><div class="card-content"><h3>Billie Eilish</h3><p>Pop alternativo con una identidad propia.</p><a class="text-link" href="pages/artistas.html#billie-eilish">Conocer artista →</a></div></article>
+        <article class="music-card"><figure class="image-slot image-slot--card">
+      <!-- REEMPLAZAR: coloca el archivo daft-punk.jpg dentro de la carpeta img -->
+      <img src="img/daft-punk.jpg" alt="Imagen de Daft Punk" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♪</span><small>Coloca aquí: <strong>daft-punk.jpg</strong></small></span>
+    </figure><div class="card-content"><h3>Daft Punk</h3><p>Electrónica, house y clásicos para bailar.</p><a class="text-link" href="pages/artistas.html#daft-punk">Conocer artista →</a></div></article>
+      </div>
+    </section>
+
+    <!-- TIENDA DE DISCOS: las portadas se agregan en img/tienda/ -->
+    <section class="section-block" aria-labelledby="discos-titulo">
+      <div class="section-head">
+        <div><span class="eyebrow">COMPRA TUS ÁLBUMES FAVORITOS</span>
+          <h2 id="discos-titulo">Nuestra tienda de discos</h2>
+          <p>Explora CD y vinilos. Agrega tus favoritos a un carrito interactivo (compra simulada).</p>
+        </div>
+        <a class="text-link" href="pages/tienda.html">Ir a la tienda →</a>
+      </div>
+      <div class="card-grid card-grid--three">
+        <article class="music-card">
+          <figure class="image-slot image-slot--card image-slot--album">
+            <!-- Guarda swimming.jpg en img/tienda/ -->
+            <img src="img/tienda/swimming.jpg" alt="Portada del disco Swimming de Mac Miller" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+            <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♫</span><small>Coloca aquí: <strong>tienda/swimming.jpg</strong></small></span>
+          </figure>
+          <div class="card-content"><span class="eyebrow">VINILO</span><h3>Swimming</h3><p>Mac Miller · Hip-hop</p><a class="text-link" href="pages/tienda.html#catalogo">Ver en tienda →</a></div>
+        </article>
+        <article class="music-card">
+          <figure class="image-slot image-slot--card image-slot--album">
+            <!-- Guarda random-access-memories.jpg en img/tienda/ -->
+            <img src="img/tienda/random-access-memories.jpg" alt="Portada del disco Random Access Memories de Daft Punk" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+            <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♫</span><small>Coloca aquí: <strong>tienda/random-access-memories.jpg</strong></small></span>
+          </figure>
+          <div class="card-content"><span class="eyebrow">VINILO</span><h3>Random Access Memories</h3><p>Daft Punk · Electrónica</p><a class="text-link" href="pages/tienda.html#catalogo">Ver en tienda →</a></div>
+        </article>
+        <article class="music-card">
+          <figure class="image-slot image-slot--card image-slot--album">
+            <!-- Guarda hit-me-hard-and-soft.jpg en img/tienda/ -->
+            <img src="img/tienda/hit-me-hard-and-soft.jpg" alt="Portada del disco HIT ME HARD AND SOFT de Billie Eilish" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+            <span class="image-placeholder" aria-hidden="true"><span class="placeholder-symbol">♫</span><small>Coloca aquí: <strong>tienda/hit-me-hard-and-soft.jpg</strong></small></span>
+          </figure>
+          <div class="card-content"><span class="eyebrow">CD</span><h3>HIT ME HARD AND SOFT</h3><p>Billie Eilish · Pop</p><a class="text-link" href="pages/tienda.html#catalogo">Ver en tienda →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature-banner">
+      <div><span class="eyebrow">HECHO PARA LOS CURIOSOS</span><h2>¿Siempre escuchas lo mismo?</h2><p>Sal de la rutina y descubre canciones diferentes. Sin listas interminables ni recomendaciones repetidas.</p></div>
+      <a class="btn btn-primary" href="pages/descubre.html">Quiero descubrir música →</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-logo" href="index.html">♫ MusicMania</a>
+        <p>Tu próxima canción favorita comienza aquí.</p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <a href="pages/generos.html">Géneros</a>
+        <a href="pages/descubre.html">Descubre</a>
+        <a href="pages/artistas.html">Artistas</a>
+        <a href="pages/tienda.html">Tienda</a>
+        <a href="pages/contacto.html">Contacto</a>
+      </nav>
+      <p class="footer-note">Proyecto académico · Julio Gutiérrez Calixto y Francisco Rivera Santacruz</p>
+    </div>
+  </footer>
+</body>
+</html>
